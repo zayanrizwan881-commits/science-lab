@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="css/base.css"/>
   <link rel="stylesheet" href="css/labs.css"/>
   <link rel="stylesheet" href="css/pages.css"/>
-  <!-- Free MIT-licensed Three.js (UMD build works on both file:// and HTTP servers; offline fallback built-in) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <!-- Free MIT-licensed Three.js 0.128.0 loaded locally so 3D works offline -->
+  <script src="assets/vendor/three.min.js" defer></script>
   <script src="js/core/state.js" defer></script>
   <script src="js/core/sound.js" defer></script>
   <script src="js/core/model-loader.js" defer></script>
@@ -103,6 +103,7 @@
       <button type="button" class="btn btn-ghost btn-sm" id="feedbackBtnMobile">💬 Feedback</button>
       <button type="button" class="btn btn-ghost btn-sm" id="soundToggleMobile">🔊 Sound</button>
       <button type="button" class="btn btn-ghost btn-sm" id="themeToggleMobile">☀️ Theme</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="fullscreenBtnMobile">⛶ Fullscreen</button>
     </div>
   </div>
 
@@ -211,7 +212,7 @@
             <span class="badge badge-green">📊 Student Dashboard Preview</span>
             <h3 style="margin:0.55rem 0">Your Learning Progress</h3>
             <div class="telemetry-grid" style="margin-bottom:0.75rem">
-              <div class="telemetry-box"><small>Completed Labs</small><strong id="homePreviewDone">0/15</strong></div>
+              <div class="telemetry-box"><small>Completed Labs</small><strong id="homePreviewDone">—</strong></div>
               <div class="telemetry-box"><small>Avg Quiz Score</small><strong id="homePreviewQuiz">—</strong></div>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem">
@@ -233,9 +234,9 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">⚗️ 3D Chemistry Laboratory</h2>
-          <p class="section-subtitle">Safe virtual reactions, water &amp; salt dissolution, pH scale, 3D molecules, and 118-element Periodic Table.</p>
+          <p class="section-subtitle">Virtual reactions, water &amp; salt dissolution, pH scale, 3D molecules, and 118-element Periodic Table.</p>
         </div>
-        <span class="badge badge-green">✓ 100% Safe Virtual Reagents Only</span>
+        <span class="badge badge-green">✓ Virtual Simulation Only</span>
       </div>
 
       <div class="subtab-bar">
@@ -265,22 +266,22 @@
           <!-- Mixing Controls -->
           <div id="chemPanel-mixing" style="display:flex;flex-direction:column;gap:0.75rem">
             <div class="control-group">
-              <label class="control-label">Safe Reaction Experiment</label>
+              <label class="control-label">Virtual Reaction Experiment</label>
               <select class="select" id="chemMixPreset">
-                <option value="phenolphthalein">Safe Acid-Base Indicator (Baking Soda + Vinegar)</option>
-                <option value="precipitate">Safe Blue Precipitate (Copper Sulfate + Bicarbonate)</option>
+                <option value="red_cabbage">Acid-Base Indicator (Baking Soda + Vinegar, Red Cabbage)</option>
+                <option value="precipitate">Precipitation (Copper Sulfate + Baking Soda — Simulation Only)</option>
               </select>
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
-                <button type="button" class="btn btn-primary btn-sm" id="chemPourABtn">Pour Solution A</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="chemPourBBtn">Pour Solution B</button>
+                <button type="button" class="btn btn-primary btn-sm" id="chemPourABtn">Pour A: Baking Soda + Indicator</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="chemPourBBtn">Pour B: Vinegar (Acid)</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="chemMixResetBtn">↺ Reset Beaker</button>
               </div>
             </div>
             <div class="telemetry-grid">
-              <div class="telemetry-box"><small>Status</small><strong id="chemMixStatus">Awaiting reagents</strong></div>
+              <div class="telemetry-box"><small>Status</small><strong id="chemMixStatus">Neutral purple indicator ready</strong></div>
               <div class="telemetry-box"><small>Estimated pH</small><strong id="chemMixPh">7.0</strong></div>
               <div class="telemetry-box"><small>Temperature</small><strong id="chemMixTemp">23.0 °C</strong></div>
-              <div class="telemetry-box"><small>Safety Level</small><strong>Classroom Safe</strong></div>
+              <div class="telemetry-box"><small>Safety Note</small><strong id="chemMixSafety">Simulation (Household reagents)</strong></div>
             </div>
           </div>
 
@@ -811,7 +812,7 @@
       </div>
 
       <div class="grid-4" style="margin-bottom:1.25rem">
-        <div class="glass-panel stat-pill"><strong id="dashCompletedCount">0 / 15</strong><span>Completed Experiments</span></div>
+        <div class="glass-panel stat-pill"><strong id="dashCompletedCount">—</strong><span>Completed Experiments</span></div>
         <div class="glass-panel stat-pill"><strong id="dashProgressPct">0%</strong><span>Overall Curriculum Progress</span></div>
         <div class="glass-panel stat-pill"><strong id="dashAvgQuiz">—</strong><span>Average Quiz Score</span></div>
         <div class="glass-panel stat-pill"><strong id="dashFavCount">0</strong><span>Favorite Experiments</span></div>

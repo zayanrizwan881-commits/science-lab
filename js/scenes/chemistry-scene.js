@@ -28,7 +28,7 @@
 
     const sim = {
       mode: 'mixing', // 'mixing' | 'dissolution' | 'ph' | 'molecules'
-      preset: 'phenolphthalein',
+      preset: 'red_cabbage',
       pouredA: false,
       pouredB: false,
       reactionProgress: 0,
@@ -295,12 +295,14 @@
         if (sim.pouredA && sim.pouredB) return '#06b6d4';
         if (sim.pouredA) return '#2563eb';
         if (sim.pouredB) return '#e2e8f0';
-        return '#38bdf8';
+        return '#cbd5e1';
       }
-      if (sim.pouredA && sim.pouredB) return '#38bdf8';
-      if (sim.pouredA) return '#ec4899';
-      if (sim.pouredB) return '#fde047';
-      return '#1e3a8a';
+      // Red cabbage (anthocyanin) indicator:
+      // Neutral (pH 7.0) = purple, Baking soda (pH ~8.5) = blue-teal, Vinegar (pH ~3.0) = pinkish-red
+      if (sim.pouredA && sim.pouredB) return '#7c3aed';
+      if (sim.pouredA) return '#0891b2';
+      if (sim.pouredB) return '#e11d48';
+      return '#7c3aed';
     }
 
     function updateLiquidAppearance() {

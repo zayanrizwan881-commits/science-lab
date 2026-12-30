@@ -6,25 +6,25 @@
     // CHEMISTRY EXPERIMENTS
     {
       id: 'chem-acid-base-indicator',
-      title: 'Safe Acid-Base Color Indicator (Vinegar & Baking Soda)',
+      title: 'Acid-Base Indicator (Baking Soda + Vinegar, Red Cabbage)',
       category: 'Chemistry',
       difficulty: 'Easy',
       featured: true,
       lab: 'chemistry',
       mode: 'mixing',
-      preset: 'phenolphthalein',
-      objective: 'Observe how a safe pH indicator changes color when an acidic solution (vinegar) meets a mild alkaline solution (baking soda solution).',
-      materials: ['250 mL Virtual Beaker', 'Dilute Acetic Acid (Vinegar, pH 3)', 'Sodium Bicarbonate Solution (pH 9)', 'Red Cabbage / Phenolphthalein Virtual Indicator'],
+      preset: 'red_cabbage',
+      objective: 'Observe how red cabbage indicator changes color when an acidic solution (vinegar) meets a mild alkaline solution (baking soda solution).',
+      materials: ['250 mL Virtual Beaker', 'Dilute Sodium Bicarbonate / Baking Soda Solution (pH ~8.5)', 'Dilute Acetic Acid / Vinegar (pH ~3.0)', 'Red Cabbage Anthocyanin Indicator'],
       steps: [
-        'Select "Safe Indicator Mix (Acid + Base)" in the Chemical Mixing panel.',
-        'Click "Pour Solution A" to fill the beaker with dilute baking soda + indicator.',
-        'Click "Pour Solution B" to slowly add dilute vinegar.',
-        'Observe the color shift, gentle CO₂ effervescence bubbles, and temperature telemetry.'
+        'Select "Acid-Base Indicator (Baking Soda + Vinegar, Red Cabbage)" in the Chemical Mixing panel.',
+        'Click "Pour A: Baking Soda + Indicator" — the purple indicator turns blue-teal (pH ~8.5).',
+        'Click "Pour B: Vinegar (Acid)" — neutralization releases CO₂ bubbles and shifts the mixture back toward purple (pH ~7.0).',
+        'Try resetting and pouring B first to see vinegar turn the indicator pinkish-red (pH ~3.0).'
       ],
-      explanation: 'Acid-base indicators are weak organic dyes whose molecular structure changes depending on hydrogen ion (H⁺) concentration. Neutralizing sodium bicarbonate with acetic acid also releases harmless carbon dioxide (CO₂) gas bubbles.',
-      observations: 'The purple/magenta alkaline solution shifts smoothly toward neutral blue/clear while tiny harmless gas bubbles rise to the surface.',
+      explanation: 'Red cabbage contains anthocyanin pigments that act as natural pH indicators: pinkish-red in acid (vinegar, pH ~3), purple in neutral water (pH 7), and blue-teal in weak base (baking soda, pH ~8.5). Neutralizing sodium bicarbonate with acetic acid (NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑) is slightly endothermic and releases CO₂ bubbles.',
+      observations: 'Adding baking soda turns neutral purple indicator blue-teal (pH ~8.5). Adding vinegar produces rising CO₂ bubbles, a slight temperature drop, and shifts the color back toward neutral purple (pH ~7.0). Vinegar alone turns the indicator pinkish-red (pH ~3.0).',
       results: 'Neutralization shifts pH toward 7.0 and produces sodium acetate, water, and carbon dioxide gas.',
-      safetyNote: 'Classroom-safe household chemistry simulation. No hazardous reagents are used.'
+      safetyNote: 'Virtual simulation of household chemistry reagents.'
     },
     {
       id: 'chem-salt-dissolution',
@@ -49,7 +49,7 @@
     },
     {
       id: 'chem-copper-carbonate',
-      title: 'Safe Precipitation Reaction (Copper Sulfate + Baking Soda)',
+      title: 'Precipitation Reaction (Copper Sulfate + Baking Soda)',
       category: 'Chemistry',
       difficulty: 'Medium',
       featured: false,
@@ -57,16 +57,16 @@
       mode: 'mixing',
       preset: 'precipitate',
       objective: 'Demonstrate a double-displacement reaction forming a visible sky-blue solid precipitate in aqueous solution.',
-      materials: ['3D Test Tubes & Beaker', 'Dilute Copper(II) Sulfate Solution', 'Dilute Sodium Bicarbonate Solution', 'Glass Stirrer'],
+      materials: ['3D Test Tubes & Beaker', 'Simulated Copper(II) Sulfate Solution', 'Simulated Sodium Bicarbonate Solution', 'Glass Stirrer'],
       steps: [
-        'Select "Blue Precipitate Formation" in the Chemical Mixing simulator.',
-        'Add Solution A (Copper Sulfate) and Solution B (Sodium Bicarbonate).',
+        'Select "Precipitation (Copper Sulfate + Baking Soda — Simulation Only)" in the Chemical Mixing simulator.',
+        'Click "Pour A: Copper(II) Sulfate" and "Pour B: Baking Soda Solution".',
         'Observe the suspended turquoise-blue solid particles settling at the bottom.'
       ],
       explanation: 'When two soluble ionic compounds exchange ions in water, an insoluble product (basic copper carbonate) forms as tiny solid crystals called a precipitate.',
       observations: 'Clear sky-blue liquid turns cloudy turquoise with fine settling particles.',
       results: 'Double displacement produces an insoluble carbonate precipitate and gentle fizzing.',
-      safetyNote: 'Simulated virtual reagents only; completely safe for school demonstrations.'
+      safetyNote: 'Simulation only. Real copper(II) sulfate (CuSO₄) is harmful if swallowed, causes serious eye/skin irritation, and is toxic to aquatic life — handle only under teacher supervision with gloves and goggles.'
     },
     {
       id: 'chem-ph-rainbow',

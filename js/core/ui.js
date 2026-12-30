@@ -48,6 +48,7 @@
     bindClick('soundToggleBtn', toggleSound);
     bindClick('soundToggleMobile', toggleSound);
     bindClick('fullscreenBtn', toggleFullscreen);
+    bindClick('fullscreenBtnMobile', () => { closeMobileDrawer(); toggleFullscreen(); });
     bindClick('glossaryBtn', openGlossaryModal);
     bindClick('glossaryBtnMobile', () => { closeMobileDrawer(); openGlossaryModal(); });
     bindClick('helpBtn', openHelpModal);

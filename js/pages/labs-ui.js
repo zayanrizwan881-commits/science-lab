@@ -82,6 +82,7 @@
         sceneCtrl.sim.preset = e.target.value;
         sceneCtrl.reset();
         activeExpId = e.target.value === 'precipitate' ? 'chem-copper-carbonate' : 'chem-acid-base-indicator';
+        updateMixButtonLabels();
         renderGuide();
         updateChemTelemetry();
       });
@@ -189,8 +190,22 @@
             ? 'chem-molecule-geometry'
             : (sceneCtrl.sim.preset === 'precipitate' ? 'chem-copper-carbonate' : 'chem-acid-base-indicator');
       if (mode === 'molecules') updateMoleculeInfo();
+      updateMixButtonLabels();
       updateChemTelemetry();
       renderGuide();
+    }
+
+    function updateMixButtonLabels() {
+      const btnA = document.getElementById('chemPourABtn');
+      const btnB = document.getElementById('chemPourBBtn');
+      if (!btnA || !btnB || !sceneCtrl) return;
+      if (sceneCtrl.sim.preset === 'precipitate') {
+        btnA.textContent = 'Pour A: Copper(II) Sulfate';
+        btnB.textContent = 'Pour B: Baking Soda Solution';
+      } else {
+        btnA.textContent = 'Pour A: Baking Soda + Indicator';
+        btnB.textContent = 'Pour B: Vinegar (Acid)';
+      }
     }
 
     function updateMoleculeInfo() {
@@ -209,21 +224,27 @@
       const s = sceneCtrl.sim;
       if (s.mode === 'mixing') {
         const both = s.pouredA && s.pouredB;
-        let status = 'Awaiting reagents';
+        let status = 'Ready';
         let ph = '7.0';
         let temp = '23.0 °C';
-        if (s.preset === 'phenolphthalein') {
-          if (both) { status = 'Neutralized + Gentle CO₂ Fizz'; ph = '7.2'; temp = '21.8 °C'; }
-          else if (s.pouredA) { status = 'Alkaline Pink Indicator Active'; ph = '9.2'; temp = '23.0 °C'; }
-          else if (s.pouredB) { status = 'Mild Acetic Acid (Vinegar)'; ph = '3.1'; temp = '23.0 °C'; }
-        } else {
+        let safety = 'Simulation (Household reagents)';
+        if (s.preset === 'precipitate') {
+          safety = 'Simulation only — real CuSO₄ is harmful';
           if (both) { status = 'Turquoise Precipitate Forming'; ph = '7.6'; temp = '23.6 °C'; }
-          else if (s.pouredA) { status = 'Copper(II) Sulfate Solution'; ph = '5.2'; temp = '23.0 °C'; }
-          else if (s.pouredB) { status = 'Sodium Bicarbonate Solution'; ph = '8.4'; temp = '23.0 °C'; }
+          else if (s.pouredA) { status = 'Copper(II) Sulfate (Blue)'; ph = '5.2'; temp = '23.0 °C'; }
+          else if (s.pouredB) { status = 'Sodium Bicarbonate Solution'; ph = '8.5'; temp = '23.0 °C'; }
+          else { status = 'Awaiting reagents'; ph = '7.0'; temp = '23.0 °C'; }
+        } else {
+          if (both) { status = 'Neutralized → Purple + CO₂ Fizz'; ph = '7.0'; temp = '21.8 °C'; }
+          else if (s.pouredA) { status = 'Alkaline Blue-Teal (Baking Soda)'; ph = '8.5'; temp = '23.0 °C'; }
+          else if (s.pouredB) { status = 'Acidic Pinkish-Red (Vinegar)'; ph = '3.0'; temp = '23.0 °C'; }
+          else { status = 'Neutral Purple Indicator Ready'; ph = '7.0'; temp = '23.0 °C'; }
         }
         document.getElementById('chemMixStatus').textContent = status;
         document.getElementById('chemMixPh').textContent = ph;
         document.getElementById('chemMixTemp').textContent = temp;
+        const safetyEl = document.getElementById('chemMixSafety');
+        if (safetyEl) safetyEl.textContent = safety;
       } else if (s.mode === 'dissolution') {
         const pct = Math.round(s.dissolvedFraction * 100);
         const cond = Math.round(s.saltGrams * s.dissolvedFraction * 185);
