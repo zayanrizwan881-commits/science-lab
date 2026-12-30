@@ -70,7 +70,7 @@
       }
 
       if (controller.hasWebGL && renderer) {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h);
         container.appendChild(renderer.domElement);
         controller.scene = scene;
@@ -228,7 +228,7 @@
   }
 
   function renderLoop(ctrl) {
-    if (!ctrl.active) return;
+    if (!ctrl.active || document.hidden) return;
     const now = performance.now();
     const dt = Math.min(0.05, (now - ctrl.lastFrame) / 1000);
     ctrl.lastFrame = now;
@@ -251,6 +251,21 @@
 
     ctrl.rafId = requestAnimationFrame(() => renderLoop(ctrl));
   }
+
+  // Pause hidden-tab rendering to keep laptops cool and smooth
+  document.addEventListener('visibilitychange', () => {
+    const ctrl = activeSceneId ? scenes[activeSceneId] : null;
+    if (!ctrl) return;
+    if (document.hidden) {
+      if (ctrl.rafId) {
+        cancelAnimationFrame(ctrl.rafId);
+        ctrl.rafId = null;
+      }
+    } else if (ctrl.active && !ctrl.rafId) {
+      ctrl.lastFrame = performance.now();
+      renderLoop(ctrl);
+    }
+  });
 
   function setActiveScene(id) {
     activeSceneId = id;

@@ -50,13 +50,14 @@
 }
 
 .hud-pill {
-  background: rgba(4, 9, 26, 0.78);
+  background: rgba(4, 9, 26, 0.84);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 240, 255, 0.3);
-  color: #e2f1ff;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: #f0f6ff;
   border-radius: 999px;
-  padding: 0.32rem 0.75rem;
-  font-size: 0.78rem;
+  padding: 0.36rem 0.82rem;
+  font-size: 0.84rem;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -127,9 +128,9 @@
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
   color: var(--text-secondary);
-  padding: 0.48rem 0.9rem;
+  padding: 0.54rem 0.98rem;
   border-radius: var(--radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 600;
   transition: all var(--transition);
 }
@@ -164,7 +165,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -192,7 +193,7 @@
 
 .telemetry-box strong {
   font-family: var(--font-mono);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   color: var(--neon-cyan);
 }
 

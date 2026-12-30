@@ -10,8 +10,8 @@
 
   /* Text Hierarchy */
   --text-primary: #f0f6ff;
-  --text-secondary: #a8bddc;
-  --text-muted: #6f89b0;
+  --text-secondary: #c2d4ec;
+  --text-muted: #8ea7cb;
 
   /* Neon Accents */
   --neon-cyan: #00f0ff;
@@ -52,15 +52,15 @@
   --bg-card: rgba(255, 255, 255, 0.85);
 
   --text-primary: #0b1633;
-  --text-secondary: #334669;
-  --text-muted: #586f94;
+  --text-secondary: #24344f;
+  --text-muted: #475c7e;
 
-  --neon-cyan: #0284c7;
-  --neon-blue: #2563eb;
-  --neon-purple: #7c3aed;
-  --neon-emerald: #059669;
-  --neon-amber: #d97706;
-  --neon-rose: #e11d48;
+  --neon-cyan: #0369a1;
+  --neon-blue: #1d4ed8;
+  --neon-purple: #6d28d9;
+  --neon-emerald: #047857;
+  --neon-amber: #b45309;
+  --neon-rose: #be123c;
 
   --border-glass: rgba(37, 99, 235, 0.18);
   --border-strong: rgba(2, 132, 199, 0.42);

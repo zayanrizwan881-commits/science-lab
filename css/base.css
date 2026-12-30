@@ -383,10 +383,10 @@ img, svg {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.62rem 1.15rem;
+  padding: 0.66rem 1.2rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   border: 1px solid transparent;
   transition: all var(--transition);
   white-space: nowrap;
@@ -439,8 +439,8 @@ img, svg {
 }
 
 .btn-sm {
-  padding: 0.4rem 0.78rem;
-  font-size: 0.8rem;
+  padding: 0.46rem 0.88rem;
+  font-size: 0.84rem;
 }
 
 .badge {
@@ -607,8 +607,8 @@ input[type="range"] {
   border: 1px solid var(--border-strong);
   border-left: 4px solid var(--neon-cyan);
   border-radius: var(--radius-sm);
-  padding: 0.72rem 1rem;
-  font-size: 0.85rem;
+  padding: 0.78rem 1.05rem;
+  font-size: 0.9rem;
   box-shadow: var(--shadow-card);
   animation: fadeSlideIn 0.25s ease;
 }

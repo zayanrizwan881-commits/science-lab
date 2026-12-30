@@ -104,6 +104,7 @@
       <button type="button" class="btn btn-ghost btn-sm" id="soundToggleMobile">🔊 Sound</button>
       <button type="button" class="btn btn-ghost btn-sm" id="themeToggleMobile">☀️ Theme</button>
       <button type="button" class="btn btn-ghost btn-sm" id="fullscreenBtnMobile">⛶ Fullscreen</button>
+      <button type="button" class="btn btn-primary btn-sm" id="guidedDemoBtnMobile">▶ Guided Demo</button>
     </div>
   </div>
 
@@ -123,7 +124,8 @@
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" data-nav="chemistry">🚀 Start Exploring</button>
-            <button type="button" class="btn btn-secondary" data-nav="experiments">🧪 Explore Experiments</button>
+            <button type="button" class="btn btn-secondary" id="guidedDemoBtn">▶ Guided Demo (2 min)</button>
+            <button type="button" class="btn btn-ghost" data-nav="experiments">🧪 Explore Experiments</button>
             <button type="button" class="btn btn-ghost" data-nav="exhibition">🎓 Exhibition Mode</button>
           </div>
           <div class="hero-stats">
@@ -144,7 +146,7 @@
         <div class="hero-canvas-box">
           <div id="homeHeroViewport" style="width:100%;height:100%"></div>
           <div class="viewport-hud-top">
-            <span class="hud-pill">⚛️ Live 3D Laboratory Core — Drag to Orbit</span>
+            <span class="hud-pill">⚛️ Drag to rotate • Scroll to zoom</span>
           </div>
         </div>
       </div>
@@ -249,7 +251,7 @@
       <div class="lab-layout">
         <div class="viewport-card" id="chemViewportCard">
           <div class="viewport-hud-top">
-            <span class="hud-pill">⚗️ Drag to rotate bench • Scroll to zoom</span>
+            <span class="hud-pill">⚗️ Drag to rotate • Scroll to zoom</span>
           </div>
           <div class="viewport-canvas-wrap" id="chemViewport"></div>
           <div class="viewport-hud-bottom">
@@ -385,7 +387,7 @@
       <div class="lab-layout">
         <div class="viewport-card" id="physViewportCard">
           <div class="viewport-hud-top">
-            <span class="hud-pill">⚡ Live Physics Engine — Drag to orbit</span>
+            <span class="hud-pill">⚡ Drag to rotate • Scroll to zoom</span>
           </div>
           <div class="viewport-canvas-wrap" id="physViewport"></div>
           <div class="viewport-hud-bottom">
@@ -557,7 +559,7 @@
       <div class="lab-layout">
         <div class="viewport-card" id="bioViewportCard">
           <div class="viewport-hud-top">
-            <span class="hud-pill">🧬 Click any 3D structure to inspect</span>
+            <span class="hud-pill">🧬 Drag to rotate • Click a structure to inspect</span>
           </div>
           <div class="viewport-canvas-wrap" id="bioViewport"></div>
           <div class="viewport-hud-bottom">
@@ -600,7 +602,7 @@
       <div class="lab-layout">
         <div class="viewport-card" id="spaceViewportCard">
           <div class="viewport-hud-top">
-            <span class="hud-pill">🪐 Click any planet or Sun in 3D • Drag to orbit</span>
+            <span class="hud-pill">🪐 Drag to rotate • Click a planet or Sun</span>
           </div>
           <div class="viewport-canvas-wrap" id="spaceViewport"></div>
           <div class="viewport-hud-bottom">
@@ -641,6 +643,7 @@
         <div class="viewport-card">
           <div class="viewport-hud-top">
             <span class="hud-pill" id="micSampleTitle">Plant Cell</span>
+            <span class="hud-pill">🔬 Click an organelle • Use sliders to zoom &amp; focus</span>
             <span class="hud-pill">Magnification: <strong id="micMagReadout">400×</strong></span>
           </div>
           <div class="microscope-stage">
@@ -806,6 +809,7 @@
           <p class="section-subtitle">All progress, quiz scores, favorites, and badges are saved automatically in browser localStorage (no login required).</p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" id="resetVisitorBtn">🔄 Reset for next visitor</button>
           <button type="button" class="btn btn-ghost btn-sm" id="dashResetProgressBtn">↺ Reset Progress</button>
           <button type="button" class="btn btn-danger btn-sm" id="dashClearAllBtn">🗑 Clear All Data</button>
         </div>
@@ -904,11 +908,13 @@
     <div class="footer-inner">
       <div><strong>VIRTUAL SCIENCE LAB 3D</strong> — Explore. Experiment. Discover.</div>
       <div class="footer-links">
+        <button type="button" id="guidedDemoFooterBtn">▶ Guided Demo</button>
         <button type="button" data-nav="experiments">Experiments</button>
         <button type="button" data-nav="quiz">Science Quiz</button>
         <button type="button" data-nav="dashboard">Dashboard</button>
         <button type="button" data-nav="exhibition">Exhibition Mode</button>
         <button type="button" data-nav="about">About</button>
+        <button type="button" id="resetVisitorFooterBtn">🔄 Reset for next visitor</button>
       </div>
     </div>
   </footer>
@@ -940,6 +946,22 @@
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Guided Demo Floating Tour Bar -->
+  <div class="guided-tour-bar" id="guidedTourBar" role="region" aria-label="Guided 2-Minute Demo Tour">
+    <div class="tour-copy">
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+        <span class="badge" id="tourStepLabel">Step 1 / 6 • ~2 min tour</span>
+        <strong id="tourStepTitle">Welcome — 3D Lab Core</strong>
+      </div>
+      <p id="tourStepText"></p>
+    </div>
+    <div class="tour-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="tourPrevBtn">← Back</button>
+      <button type="button" class="btn btn-primary btn-sm" id="tourNextBtn">Next →</button>
+      <button type="button" class="btn btn-danger btn-sm" id="tourExitBtn">✕ Exit</button>
     </div>
   </div>
 
