@@ -1,0 +1,415 @@
+/* VIRTUAL SCIENCE LAB 3D - Home, Catalog, Quiz, Dashboard, Exhibition, About & Print */
+
+/* Hero Section */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.5rem;
+  padding: 1.6rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.7rem;
+  background: linear-gradient(120deg, var(--text-primary) 20%, var(--neon-cyan) 65%, var(--neon-purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  max-width: 58ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-pill {
+  background: rgba(4, 9, 26, 0.45);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.85rem;
+}
+
+[data-theme="light"] .stat-pill { background: rgba(255, 255, 255, 0.72); }
+
+.stat-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--neon-cyan);
+}
+
+.stat-pill span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.hero-canvas-box {
+  position: relative;
+  height: 390px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at center, #0e2458 0%, #030715 100%);
+}
+
+/* Grids */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cat-card {
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: left;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid var(--border-glass);
+}
+
+.home-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.15rem;
+  margin-top: 1.4rem;
+}
+
+.fact-box {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.fact-quote {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  padding: 0.9rem;
+  border-left: 3px solid var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.06);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Experiments Catalog */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.exp-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.exp-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.exp-card h3 {
+  font-size: 1.04rem;
+  margin-bottom: 0.25rem;
+}
+
+.exp-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Science Quiz */
+.quiz-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.4rem;
+}
+
+.quiz-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.quiz-progress-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  transition: width 0.25s ease;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--neon-cyan);
+  transform: translateX(3px);
+}
+
+.quiz-option.selected {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.14);
+}
+
+.quiz-option.correct {
+  border-color: var(--neon-emerald);
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.quiz-option.wrong {
+  border-color: var(--neon-rose);
+  background: rgba(244, 63, 94, 0.2);
+}
+
+.quiz-explanation {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+/* Student Dashboard */
+.progress-bar-outer {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-emerald));
+  transition: width 0.35s ease;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.8rem;
+}
+
+.achievement-card {
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  background: var(--bg-card);
+  text-align: center;
+  opacity: 0.45;
+  filter: grayscale(0.8);
+  transition: all var(--transition);
+}
+
+.achievement-card.unlocked {
+  opacity: 1;
+  filter: none;
+  border-color: var(--neon-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.achievement-icon {
+  font-size: 1.9rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Exhibition Mode Fullscreen Overlay */
+.exhibition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: radial-gradient(circle at 20% 20%, #0d2254 0%, #030714 75%);
+  color: #f0f6ff;
+  display: none;
+  flex-direction: column;
+  padding: 1.5rem 2.2rem;
+  overflow-y: auto;
+}
+
+.exhibition-overlay.active {
+  display: flex;
+}
+
+.exhibition-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.exhibition-slide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+.exhibition-slide h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  color: #00f0ff;
+  margin-bottom: 0.85rem;
+}
+
+.exhibition-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 240, 255, 0.22);
+}
+
+.slide-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.slide-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.slide-dot.active {
+  background: #00f0ff;
+  transform: scale(1.25);
+}
+
+/* Print-Friendly Experiment Report Styles */
+.print-report-sheet {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .top-header, .app-main, .app-footer, .modal-backdrop, .toast-container, .exhibition-overlay, .loading-screen {
+    display: none !important;
+  }
+  .print-report-sheet {
+    display: block !important;
+    padding: 1.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+  }
+  .print-report-sheet h1 { font-size: 1.6rem; border-bottom: 2px solid #0284c7; padding-bottom: 0.4rem; margin-bottom: 0.8rem; }
+  .print-report-sheet h3 { margin-top: 1rem; color: #0369a1; }
+}
+
+/* Responsive Grids */
+@media (max-width: 1060px) {
+  .hero-grid, .home-split { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .grid-4, .grid-3, .grid-2, .quiz-setup-grid, .filter-bar, .hero-stats {
+    grid-template-columns: 1fr;
+  }
+  .hero-canvas-box { height: 280px; }
+  .exhibition-overlay { padding: 1rem; }
+}

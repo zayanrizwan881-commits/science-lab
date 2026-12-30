@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "description": "Procedural Web Audio synthesizer sound manifest for Virtual Science Lab 3D",
+  "note": "Audio cues are synthesized locally in real time via the Web Audio API (no external paid sound files or network requests required).",
+  "presets": {
+    "click": { "type": "sine", "freqStart": 660, "freqEnd": 880, "duration": 0.06 },
+    "success": { "type": "triangle", "notes": [523.25, 659.25, 783.99, 1046.5], "duration": 0.38 },
+    "error": { "type": "sawtooth", "notes": [220, 175], "duration": 0.22 },
+    "pour": { "type": "filtered_noise", "duration": 0.45 },
+    "spark": { "type": "square", "freqStart": 320, "freqEnd": 120, "duration": 0.14 },
+    "badge": { "type": "sine", "notes": [587.33, 739.99, 880, 1174.66], "duration": 0.45 }
+  }
+}

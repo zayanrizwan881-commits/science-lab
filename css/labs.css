@@ -1,0 +1,360 @@
+/* VIRTUAL SCIENCE LAB 3D - 3D Lab Viewports, Controls, Periodic Table, Microscope */
+.lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.viewport-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  background: radial-gradient(circle at 50% 35%, #0c1f4d 0%, #030817 100%);
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewport-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  flex: 1;
+}
+
+.viewport-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+.viewport-hud-top {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.viewport-hud-top > * {
+  pointer-events: auto;
+}
+
+.hud-pill {
+  background: rgba(4, 9, 26, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: #e2f1ff;
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.viewport-hud-bottom {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.viewport-hud-bottom > * { pointer-events: auto; }
+
+.hud-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background: rgba(4, 9, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+}
+
+.hud-toolbar .btn {
+  padding: 0.35rem 0.62rem;
+  font-size: 0.75rem;
+}
+
+/* WebGL Fallback Notice Banner inside Viewport */
+.webgl-fallback-banner {
+  position: absolute;
+  top: 3.1rem;
+  left: 0.75rem;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  z-index: 25;
+}
+
+/* Lab Control Panel */
+.lab-panel {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.subtab-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.subtab-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text-primary);
+}
+
+.subtab-btn.active {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.control-group {
+  background: rgba(4, 9, 26, 0.35);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+[data-theme="light"] .control-group {
+  background: rgba(241, 245, 249, 0.75);
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.telemetry-box {
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+}
+
+.telemetry-box small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.telemetry-box strong {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  color: var(--neon-cyan);
+}
+
+/* Experiment Details Accordion / Card */
+.exp-guide-box {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  background: rgba(13, 27, 68, 0.35);
+  font-size: 0.86rem;
+}
+
+[data-theme="light"] .exp-guide-box {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.exp-guide-box h4 {
+  font-size: 0.84rem;
+  color: var(--neon-cyan);
+  margin: 0.65rem 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.exp-guide-box h4:first-child { margin-top: 0; }
+
+.exp-guide-box ul, .exp-guide-box ol {
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+}
+
+/* pH Scale Bar */
+.ph-scale-bar {
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    #ef4444 0%, #f97316 14%, #eab308 28%, #84cc16 42%,
+    #22c55e 50%, #14b8a6 62%, #3b82f6 76%, #6366f1 88%, #9333ea 100%);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ph-marker {
+  position: absolute;
+  top: -5px;
+  width: 12px;
+  height: 32px;
+  background: #ffffff;
+  border: 2px solid #04091a;
+  border-radius: 4px;
+  transform: translateX(-50%);
+  transition: left 0.2s ease;
+}
+
+/* Periodic Table (118 Elements) */
+.periodic-wrap {
+  margin-top: 1.25rem;
+  padding: 1rem;
+}
+
+.periodic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.periodic-grid-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(46px, 1fr));
+  gap: 4px;
+  min-width: 880px;
+}
+
+.pt-cell {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 0.25rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+}
+
+.pt-cell:hover {
+  transform: scale(1.08);
+  z-index: 5;
+  border-color: #ffffff;
+}
+
+.pt-cell.dimmed { opacity: 0.22; }
+
+.pt-num { font-size: 0.58rem; opacity: 0.78; align-self: flex-start; padding-left: 2px; }
+.pt-sym { font-weight: 700; font-size: 0.85rem; line-height: 1.1; }
+.pt-name { font-size: 0.52rem; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* Element Family Colors */
+.cat-alkali-metal { background: rgba(239, 68, 68, 0.26); border-color: rgba(239, 68, 68, 0.55); }
+.cat-alkaline-earth { background: rgba(249, 115, 22, 0.26); border-color: rgba(249, 115, 22, 0.55); }
+.cat-transition-metal { background: rgba(234, 179, 8, 0.22); border-color: rgba(234, 179, 8, 0.5); }
+.cat-post-transition { background: rgba(16, 185, 129, 0.24); border-color: rgba(16, 185, 129, 0.5); }
+.cat-metalloid { background: rgba(20, 184, 166, 0.26); border-color: rgba(20, 184, 166, 0.55); }
+.cat-nonmetal { background: rgba(59, 130, 246, 0.28); border-color: rgba(59, 130, 246, 0.6); }
+.cat-halogen { background: rgba(99, 102, 241, 0.28); border-color: rgba(99, 102, 241, 0.6); }
+.cat-noble-gas { background: rgba(168, 85, 247, 0.28); border-color: rgba(168, 85, 247, 0.6); }
+.cat-lanthanide { background: rgba(236, 72, 153, 0.26); border-color: rgba(236, 72, 153, 0.55); }
+.cat-actinide { background: rgba(244, 63, 94, 0.24); border-color: rgba(244, 63, 94, 0.52); }
+
+/* Microscope Eyepiece Frame */
+.microscope-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #0b1736 0%, #020510 100%);
+  height: 490px;
+  overflow: hidden;
+}
+
+.eyepiece-ring {
+  position: relative;
+  width: min(410px, 88vw);
+  height: min(410px, 88vw);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #1e293b;
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.8);
+  background: #061224;
+}
+
+.eyepiece-ring canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.eyepiece-crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 49.8%, rgba(0, 240, 255, 0.16) 50%, transparent 50.2%),
+    linear-gradient(to bottom, transparent 49.8%, rgba(0, 240, 255, 0.16) 50%, transparent 50.2%);
+}
+
+@media (max-width: 980px) {
+  .lab-layout {
+    grid-template-columns: 1fr;
+  }
+  .viewport-card, .viewport-canvas-wrap, .microscope-stage {
+    min-height: 360px;
+    height: 360px;
+  }
+}

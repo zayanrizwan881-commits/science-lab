@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "description": "Procedural 3D glassware and apparatus definitions for Virtual Science Lab 3D",
+  "models": {
+    "beaker_250ml": {
+      "type": "lathe_vessel",
+      "radiusBottom": 0.65,
+      "radiusTop": 0.72,
+      "height": 1.65,
+      "wallThickness": 0.04,
+      "color": "#a5f3fc",
+      "opacity": 0.28
+    },
+    "test_tube": {
+      "type": "cylinder_hemisphere",
+      "radius": 0.2,
+      "height": 1.45,
+      "color": "#bae6fd",
+      "opacity": 0.3
+    },
+    "erlenmeyer_flask": {
+      "type": "conical_flask",
+      "radiusBase": 0.75,
+      "radiusNeck": 0.22,
+      "heightBody": 1.15,
+      "heightNeck": 0.55,
+      "color": "#a5f3fc",
+      "opacity": 0.28
+    }
+  }
+}

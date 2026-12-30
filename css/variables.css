@@ -1,0 +1,70 @@
+/* VIRTUAL SCIENCE LAB 3D - Design Tokens & Theme Variables */
+:root {
+  /* Core Dark Navy Futuristic Palette */
+  --bg-primary: #04091a;
+  --bg-secondary: #08122e;
+  --bg-tertiary: #0d1a3f;
+  --bg-glass: rgba(10, 22, 54, 0.72);
+  --bg-glass-strong: rgba(8, 17, 44, 0.88);
+  --bg-card: rgba(13, 27, 68, 0.65);
+
+  /* Text Hierarchy */
+  --text-primary: #f0f6ff;
+  --text-secondary: #a8bddc;
+  --text-muted: #6f89b0;
+
+  /* Neon Accents */
+  --neon-cyan: #00f0ff;
+  --neon-blue: #3b82f6;
+  --neon-purple: #a855f7;
+  --neon-emerald: #10b981;
+  --neon-amber: #f59e0b;
+  --neon-rose: #f43f5e;
+
+  /* Borders & Glows */
+  --border-glass: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(0, 240, 255, 0.45);
+  --shadow-glow-cyan: 0 0 24px rgba(0, 240, 255, 0.24);
+  --shadow-glow-purple: 0 0 24px rgba(168, 85, 247, 0.24);
+  --shadow-card: 0 12px 40px rgba(2, 6, 23, 0.55);
+
+  /* Typography */
+  --font-display: 'Orbitron', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --nav-height: 70px;
+  --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Mode Theme Override */
+[data-theme="light"] {
+  --bg-primary: #eef4ff;
+  --bg-secondary: #e1ebfc;
+  --bg-tertiary: #d4e3fa;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
+  --bg-card: rgba(255, 255, 255, 0.85);
+
+  --text-primary: #0b1633;
+  --text-secondary: #334669;
+  --text-muted: #586f94;
+
+  --neon-cyan: #0284c7;
+  --neon-blue: #2563eb;
+  --neon-purple: #7c3aed;
+  --neon-emerald: #059669;
+  --neon-amber: #d97706;
+  --neon-rose: #e11d48;
+
+  --border-glass: rgba(37, 99, 235, 0.18);
+  --border-strong: rgba(2, 132, 199, 0.42);
+  --shadow-glow-cyan: 0 6px 24px rgba(2, 132, 199, 0.16);
+  --shadow-glow-purple: 0 6px 24px rgba(124, 58, 237, 0.15);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.1);
+}

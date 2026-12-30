@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VIRTUAL SCIENCE LAB 3D — Explore. Experiment. Discover.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/labs.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <!-- Free MIT-licensed Three.js (UMD build works on both file:// and HTTP servers; offline fallback built-in) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="js/core/state.js" defer></script>
+  <script src="js/core/sound.js" defer></script>
+  <script src="js/core/model-loader.js" defer></script>
+  <script src="js/core/three-engine.js" defer></script>
+  <script src="js/core/ui.js" defer></script>
+  <script src="js/data/experiments.js" defer></script>
+  <script src="js/data/elements.js" defer></script>
+  <script src="js/data/biology.js" defer></script>
+  <script src="js/data/space.js" defer></script>
+  <script src="js/data/glossary-help.js" defer></script>
+  <script src="js/data/quiz.js" defer></script>
+  <script src="js/scenes/home-scene.js" defer></script>
+  <script src="js/scenes/chemistry-scene.js" defer></script>
+  <script src="js/scenes/physics-scene.js" defer></script>
+  <script src="js/scenes/biology-scene.js" defer></script>
+  <script src="js/scenes/space-scene.js" defer></script>
+  <script src="js/scenes/microscope-scene.js" defer></script>
+  <script src="js/pages/labs-ui.js" defer></script>
+  <script src="js/pages/sections-ui.js" defer></script>
+  <script src="js/pages/exhibition-ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen" aria-label="Loading Virtual Science Lab 3D">
+    <div class="loader-atom">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-core"></div>
+    </div>
+    <div class="loader-title">VIRTUAL SCIENCE LAB 3D</div>
+    <p style="font-size:0.86rem;color:#93c5fd">Initializing 3D Laboratories &amp; Scientific Engines...</p>
+    <div class="loader-progress-wrap">
+      <div class="loader-progress-bar" id="loaderProgressBar"></div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <button type="button" class="brand-btn" data-nav="home">
+      <img src="assets/images/logo.svg" alt="Virtual Science Lab 3D Logo" class="brand-logo"/>
+      <span class="brand-text">
+        <span class="brand-name">VIRTUAL SCIENCE LAB 3D</span>
+        <span class="brand-tagline">Explore. Experiment. Discover.</span>
+      </span>
+    </button>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-link active" data-nav="home">Home</button>
+      <button type="button" class="nav-link" data-nav="chemistry">Chemistry Lab</button>
+      <button type="button" class="nav-link" data-nav="physics">Physics Lab</button>
+      <button type="button" class="nav-link" data-nav="biology">Biology Lab</button>
+      <button type="button" class="nav-link" data-nav="space">Space Lab</button>
+      <button type="button" class="nav-link" data-nav="microscope">Virtual Microscope</button>
+      <button type="button" class="nav-link" data-nav="experiments">Experiments</button>
+      <button type="button" class="nav-link" data-nav="quiz">Science Quiz</button>
+      <button type="button" class="nav-link" data-nav="dashboard">Student Dashboard</button>
+      <button type="button" class="nav-link nav-exhibition" data-nav="exhibition">Exhibition Mode</button>
+      <button type="button" class="nav-link" data-nav="about">About</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn hide-xs" id="glossaryBtn" data-tooltip="Scientific Glossary" aria-label="Scientific Glossary">📖</button>
+      <button type="button" class="icon-btn hide-xs" id="helpBtn" data-tooltip="Help Center" aria-label="Help Center">❓</button>
+      <button type="button" class="icon-btn hide-xs" id="feedbackBtn" data-tooltip="Visitor Feedback" aria-label="Feedback">💬</button>
+      <button type="button" class="icon-btn" id="soundToggleBtn" data-tooltip="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" data-tooltip="Toggle Dark/Light Mode" aria-label="Toggle Theme">☀️</button>
+      <button type="button" class="icon-btn hide-xs" id="fullscreenBtn" data-tooltip="Fullscreen Lab" aria-label="Fullscreen">⛶</button>
+      <button type="button" class="icon-btn hamburger-btn" id="hamburgerBtn" aria-expanded="false" aria-label="Open Navigation Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <button type="button" class="nav-link" data-nav="home">🏠 Home</button>
+    <button type="button" class="nav-link" data-nav="chemistry">⚗️ Chemistry Lab</button>
+    <button type="button" class="nav-link" data-nav="physics">⚡ Physics Lab</button>
+    <button type="button" class="nav-link" data-nav="biology">🧬 Biology Lab</button>
+    <button type="button" class="nav-link" data-nav="space">🪐 Space Lab</button>
+    <button type="button" class="nav-link" data-nav="microscope">🔬 Virtual Microscope</button>
+    <button type="button" class="nav-link" data-nav="experiments">🧪 Experiments</button>
+    <button type="button" class="nav-link" data-nav="quiz">🧠 Science Quiz</button>
+    <button type="button" class="nav-link" data-nav="dashboard">📊 Student Dashboard</button>
+    <button type="button" class="nav-link nav-exhibition" data-nav="exhibition">🎓 Exhibition Mode</button>
+    <button type="button" class="nav-link" data-nav="about">ℹ️ About</button>
+    <div class="mobile-drawer-tools">
+      <button type="button" class="btn btn-ghost btn-sm" id="glossaryBtnMobile">📖 Glossary</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="helpBtnMobile">❓ Help</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="feedbackBtnMobile">💬 Feedback</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="soundToggleMobile">🔊 Sound</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeToggleMobile">☀️ Theme</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- ==================== 1. HOMEPAGE ==================== -->
+    <section class="app-section active" id="section-home">
+      <div class="glass-panel hero-grid">
+        <div>
+          <div class="hero-badge-row">
+            <span class="badge">✨ School Science Exhibition Edition</span>
+            <span class="badge badge-purple">3D Interactive STEM</span>
+          </div>
+          <h1 class="hero-title">Welcome to VIRTUAL SCIENCE LAB 3D</h1>
+          <p class="hero-desc">
+            <strong>Explore. Experiment. Discover.</strong> Step into a futuristic, safe, and interactive 3D science laboratory built for Chemistry reactions, Physics laws, Human Anatomy, Solar System exploration, and Virtual Microscopy.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-nav="chemistry">🚀 Start Exploring</button>
+            <button type="button" class="btn btn-secondary" data-nav="experiments">🧪 Explore Experiments</button>
+            <button type="button" class="btn btn-ghost" data-nav="exhibition">🎓 Exhibition Mode</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong id="homeExpCounter">0</strong>
+              <span>Interactive Experiments</span>
+            </div>
+            <div class="stat-pill">
+              <strong>118</strong>
+              <span>Periodic Elements</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="homeQuizCounter">120</strong>
+              <span>Quiz Questions</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-canvas-box">
+          <div id="homeHeroViewport" style="width:100%;height:100%"></div>
+          <div class="viewport-hud-top">
+            <span class="hud-pill">⚛️ Live 3D Laboratory Core — Drag to Orbit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Science Category Cards -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Four Interactive 3D Laboratories</h2>
+          <p class="section-subtitle">Select any scientific discipline to launch its real-time 3D workbench.</p>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-bottom:1.6rem">
+        <button type="button" class="glass-panel cat-card" data-nav="chemistry">
+          <div class="cat-icon">⚗️</div>
+          <h3>Chemistry Lab</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary)">3D beakers, safe indicator reactions, NaCl dissolution, pH scale, molecules &amp; all 118 elements.</p>
+          <span class="badge">Enter Chemistry →</span>
+        </button>
+        <button type="button" class="glass-panel cat-card" data-nav="physics">
+          <div class="cat-icon">⚡</div>
+          <h3>Physics Lab</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary)">Electric circuits, planetary gravity drop, Newton’s 3 laws, laser optics, magnets &amp; machines.</p>
+          <span class="badge">Enter Physics →</span>
+        </button>
+        <button type="button" class="glass-panel cat-card" data-nav="biology">
+          <div class="cat-icon">🧬</div>
+          <h3>Biology Lab</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary)">Clickable 3D human body, heart, brain, lungs, skeleton, plant/animal cells &amp; DNA helix.</p>
+          <span class="badge">Enter Biology →</span>
+        </button>
+        <button type="button" class="glass-panel cat-card" data-nav="space">
+          <div class="cat-icon">🪐</div>
+          <h3>Space Lab</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary)">3D Solar System from Sun to Neptune, Moon, starfields, speed controls &amp; planetary telemetry.</p>
+          <span class="badge">Enter Space →</span>
+        </button>
+      </div>
+
+      <!-- Featured Experiments -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Experiments</h2>
+          <p class="section-subtitle">Jump directly into popular hands-on simulations.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="experiments">View All Experiments →</button>
+      </div>
+      <div class="grid-3" id="homeFeaturedGrid"></div>
+
+      <!-- Science Facts & Student Dashboard Preview -->
+      <div class="home-split">
+        <div class="glass-panel fact-box">
+          <div>
+            <span class="badge badge-amber">💡 Science Fact Discovery</span>
+            <h3 style="margin:0.55rem 0">Did You Know?</h3>
+            <blockquote class="fact-quote" id="homeScienceFact">Loading fascinating science fact...</blockquote>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="nextFactBtn">Next Science Fact →</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="microscope">🔬 Open Microscope</button>
+          </div>
+        </div>
+
+        <div class="glass-panel fact-box">
+          <div>
+            <span class="badge badge-green">📊 Student Dashboard Preview</span>
+            <h3 style="margin:0.55rem 0">Your Learning Progress</h3>
+            <div class="telemetry-grid" style="margin-bottom:0.75rem">
+              <div class="telemetry-box"><small>Completed Labs</small><strong id="homePreviewDone">0/15</strong></div>
+              <div class="telemetry-box"><small>Avg Quiz Score</small><strong id="homePreviewQuiz">—</strong></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem">
+              <span>Badges Unlocked: <strong id="homePreviewBadges">0/6</strong></span>
+              <span>Saved locally</span>
+            </div>
+            <div class="progress-bar-outer"><div class="progress-bar-inner" id="homePreviewBar" style="width:0%"></div></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-sm" data-nav="dashboard">Open Student Dashboard</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="quiz">Take Science Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHEMISTRY LAB ==================== -->
+    <section class="app-section" id="section-chemistry">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">⚗️ 3D Chemistry Laboratory</h2>
+          <p class="section-subtitle">Safe virtual reactions, water &amp; salt dissolution, pH scale, 3D molecules, and 118-element Periodic Table.</p>
+        </div>
+        <span class="badge badge-green">✓ 100% Safe Virtual Reagents Only</span>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-chem-tab="mixing">🧪 Chemical Mixing</button>
+        <button type="button" class="subtab-btn" data-chem-tab="dissolution">🧂 Salt Dissolution (NaCl)</button>
+        <button type="button" class="subtab-btn" data-chem-tab="ph">🌈 Interactive pH Scale</button>
+        <button type="button" class="subtab-btn" data-chem-tab="molecules">⚛️ 3D Molecule Models</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="viewport-card" id="chemViewportCard">
+          <div class="viewport-hud-top">
+            <span class="hud-pill">⚗️ Drag to rotate bench • Scroll to zoom</span>
+          </div>
+          <div class="viewport-canvas-wrap" id="chemViewport"></div>
+          <div class="viewport-hud-bottom">
+            <div class="hud-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" id="chemZoomIn">＋ Zoom In</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="chemZoomOut">－ Zoom Out</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="chemResetCam">↺ Reset Camera</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="chemFullscreen">⛶ Fullscreen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <!-- Mixing Controls -->
+          <div id="chemPanel-mixing" style="display:flex;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <label class="control-label">Safe Reaction Experiment</label>
+              <select class="select" id="chemMixPreset">
+                <option value="phenolphthalein">Safe Acid-Base Indicator (Baking Soda + Vinegar)</option>
+                <option value="precipitate">Safe Blue Precipitate (Copper Sulfate + Bicarbonate)</option>
+              </select>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+                <button type="button" class="btn btn-primary btn-sm" id="chemPourABtn">Pour Solution A</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="chemPourBBtn">Pour Solution B</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="chemMixResetBtn">↺ Reset Beaker</button>
+              </div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Status</small><strong id="chemMixStatus">Awaiting reagents</strong></div>
+              <div class="telemetry-box"><small>Estimated pH</small><strong id="chemMixPh">7.0</strong></div>
+              <div class="telemetry-box"><small>Temperature</small><strong id="chemMixTemp">23.0 °C</strong></div>
+              <div class="telemetry-box"><small>Safety Level</small><strong>Classroom Safe</strong></div>
+            </div>
+          </div>
+
+          <!-- Dissolution Controls -->
+          <div id="chemPanel-dissolution" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" id="chemAddSaltBtn">+ Add 5g NaCl Salt</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="chemClearSaltBtn">↺ Clear Salt</button>
+              </div>
+              <div>
+                <div class="control-label"><span>Stirring Speed</span><span id="chemStirVal">1.0×</span></div>
+                <input type="range" id="chemStirRange" min="0.5" max="3" step="0.5" value="1"/>
+              </div>
+              <div>
+                <div class="control-label"><span>Water Temperature</span><span id="chemTempVal">25 °C</span></div>
+                <input type="range" id="chemTempRange" min="10" max="80" step="5" value="25"/>
+              </div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Salt Added</small><strong id="chemSaltMassVal">0 g</strong></div>
+              <div class="telemetry-box"><small>Dissolved Ions</small><strong id="chemDissolvedPct">0%</strong></div>
+              <div class="telemetry-box"><small>Conductivity</small><strong id="chemConductivity">0 µS/cm</strong></div>
+              <div class="telemetry-box"><small>Ions Visualized</small><strong>Na⁺ (Purple) / Cl⁻ (Green)</strong></div>
+            </div>
+          </div>
+
+          <!-- pH Scale Controls -->
+          <div id="chemPanel-ph" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <div class="control-label"><span>Adjust pH Level (0 – 14)</span><strong id="chemPhReadout">7.0 — Neutral</strong></div>
+              <div class="ph-scale-bar"><div class="ph-marker" id="chemPhMarker" style="left:50%"></div></div>
+              <input type="range" id="chemPhRange" min="0" max="14" step="0.5" value="7"/>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+                <button type="button" class="btn btn-ghost btn-sm" data-ph-preset="2">🍋 Lemon (2.0)</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-ph-preset="3">🍶 Vinegar (3.0)</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-ph-preset="7">💧 Pure Water (7.0)</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-ph-preset="8.5">🥄 Baking Soda (8.5)</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-ph-preset="11">🧼 Soap Solution (11.0)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Molecule Models Controls -->
+          <div id="chemPanel-molecules" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <label class="control-label">Select 3D Molecule Model</label>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+                <button type="button" class="subtab-btn active" data-molecule="H2O">H₂O Water</button>
+                <button type="button" class="subtab-btn" data-molecule="CO2">CO₂ Carbon Dioxide</button>
+                <button type="button" class="subtab-btn" data-molecule="CH4">CH₄ Methane</button>
+                <button type="button" class="subtab-btn" data-molecule="NH3">NH₃ Ammonia</button>
+                <button type="button" class="subtab-btn" data-molecule="NaCl">NaCl Crystal</button>
+              </div>
+              <div id="chemMoleculeInfo" style="margin-top:0.35rem"></div>
+            </div>
+          </div>
+
+          <div class="exp-guide-box" id="chemExpGuide"></div>
+        </div>
+      </div>
+
+      <!-- Complete 118-Element Periodic Table -->
+      <div class="glass-panel periodic-wrap">
+        <div class="section-header" style="margin-bottom:0.75rem">
+          <div>
+            <h3 style="font-family:var(--font-display)">Interactive Periodic Table (All 118 Elements)</h3>
+            <p class="section-subtitle">Click any element to inspect its atomic mass, category, phase, and properties.</p>
+          </div>
+        </div>
+        <div class="periodic-controls">
+          <input class="input" id="ptSearchInput" placeholder="Search element by name, symbol, or atomic number..." style="max-width:340px"/>
+          <select class="select" id="ptCategorySelect" style="max-width:250px">
+            <option value="all">All Element Families (118)</option>
+          </select>
+        </div>
+        <div class="periodic-grid-scroll">
+          <div class="periodic-grid" id="periodicGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PHYSICS LAB ==================== -->
+    <section class="app-section" id="section-physics">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">⚡ 3D Physics Laboratory</h2>
+          <p class="section-subtitle">Interactive electric circuits, gravity drop tower, Newton’s laws, laser optics, magnetism, and simple machines.</p>
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-phys-tab="circuit">💡 Electric Circuit</button>
+        <button type="button" class="subtab-btn" data-phys-tab="gravity">🍎 Gravity Simulator</button>
+        <button type="button" class="subtab-btn" data-phys-tab="newton">🚀 Newton’s Laws</button>
+        <button type="button" class="subtab-btn" data-phys-tab="optics">🔦 Reflection &amp; Refraction</button>
+        <button type="button" class="subtab-btn" data-phys-tab="magnet">🧲 Magnetic Field</button>
+        <button type="button" class="subtab-btn" data-phys-tab="machines">⚙️ Simple Machines</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="viewport-card" id="physViewportCard">
+          <div class="viewport-hud-top">
+            <span class="hud-pill">⚡ Live Physics Engine — Drag to orbit</span>
+          </div>
+          <div class="viewport-canvas-wrap" id="physViewport"></div>
+          <div class="viewport-hud-bottom">
+            <div class="hud-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" id="physZoomIn">＋ Zoom In</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="physZoomOut">－ Zoom Out</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="physResetCam">↺ Reset Camera</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="physFullscreen">⛶ Fullscreen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <!-- Circuit Controls -->
+          <div id="physPanel-circuit" style="display:flex;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <button type="button" class="btn btn-ghost" id="physSwitchBtn">⭘ Switch: OFF (Click to Close)</button>
+              <div>
+                <div class="control-label"><span>Battery Voltage</span><span id="physVoltVal">6 V</span></div>
+                <input type="range" id="physVoltRange" min="1.5" max="12" step="1.5" value="6"/>
+              </div>
+              <div>
+                <div class="control-label"><span>Bulb Resistance</span><span id="physResVal">4 Ω</span></div>
+                <input type="range" id="physResRange" min="2" max="12" step="1" value="4"/>
+              </div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Current (I = V/R)</small><strong id="physCurrReadout">0.00 A</strong></div>
+              <div class="telemetry-box"><small>Bulb Power (P = V·I)</small><strong id="physPowerReadout">0.0 W</strong></div>
+            </div>
+          </div>
+
+          <!-- Gravity Controls -->
+          <div id="physPanel-gravity" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <label class="control-label">Planetary Gravity</label>
+              <select class="select" id="physPlanetSelect">
+                <option value="9.81">Earth (9.81 m/s²)</option>
+                <option value="1.62">Moon (1.62 m/s²)</option>
+                <option value="3.72">Mars (3.72 m/s²)</option>
+                <option value="24.79">Jupiter (24.79 m/s²)</option>
+              </select>
+              <div>
+                <div class="control-label"><span>Drop Height</span><span id="physHeightVal">4.0 m</span></div>
+                <input type="range" id="physHeightRange" min="2" max="10" step="0.5" value="4"/>
+              </div>
+              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;cursor:pointer">
+                <input type="checkbox" id="physAirDragCheck"/> Enable Air Resistance (Slows Light Sphere)
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" id="physDropBtn">▼ Drop Both Spheres</button>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Gravity (g)</small><strong id="physGravityVal">9.81 m/s²</strong></div>
+              <div class="telemetry-box"><small>Elapsed Time</small><strong id="physFallTimeVal">0.00 s</strong></div>
+              <div class="telemetry-box" style="grid-column:1/-1"><small>Heavy / Light Velocity</small><strong id="physVelVal">0.0 / 0.0 m/s</strong></div>
+            </div>
+          </div>
+
+          <!-- Newton's Laws Controls -->
+          <div id="physPanel-newton" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <label class="control-label">Select Law Demonstration</label>
+              <select class="select" id="physNewtonLawSelect">
+                <option value="1">1st Law — Inertia (Constant Velocity)</option>
+                <option value="2" selected>2nd Law — Force = Mass × Acceleration</option>
+                <option value="3">3rd Law — Action &amp; Reaction Twin Carts</option>
+              </select>
+              <div>
+                <div class="control-label"><span>Applied Force (F)</span><span id="physForceVal">20 N</span></div>
+                <input type="range" id="physForceRange" min="5" max="50" step="5" value="20"/>
+              </div>
+              <div>
+                <div class="control-label"><span>Cart Mass (m)</span><span id="physMassVal">4 kg</span></div>
+                <input type="range" id="physMassRange" min="1" max="10" step="1" value="4"/>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="physLaunchNewtonBtn">▶ Launch Simulation</button>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Acceleration (a = F/m)</small><strong id="physAccVal">5.00 m/s²</strong></div>
+              <div class="telemetry-box"><small>Track Friction</small><strong>~0 (Idealized)</strong></div>
+            </div>
+          </div>
+
+          <!-- Optics Controls -->
+          <div id="physPanel-optics" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <div>
+                <div class="control-label"><span>Angle of Incidence (θ₁)</span><span id="physIncVal">35°</span></div>
+                <input type="range" id="physIncidenceRange" min="5" max="80" step="1" value="35"/>
+              </div>
+              <label class="control-label">Lower Optical Medium</label>
+              <select class="select" id="physMediumSelect">
+                <option value="1.00">Air (n = 1.00)</option>
+                <option value="1.33">Water (n = 1.33)</option>
+                <option value="1.52" selected>Crown Glass (n = 1.52)</option>
+                <option value="2.42">Diamond (n = 2.42)</option>
+              </select>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Reflected Angle</small><strong id="physReflVal">35°</strong></div>
+              <div class="telemetry-box"><small>Refracted Angle (θ₂)</small><strong id="physRefrVal">22.2°</strong></div>
+            </div>
+          </div>
+
+          <!-- Magnetic Field Controls -->
+          <div id="physPanel-magnet" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="physFlipMagnetBtn">⇄ Flip Magnet Polarity (N ↔ S)</button>
+              <div>
+                <div class="control-label"><span>Move Compass Probe Angle</span><span id="physCompVal">35°</span></div>
+                <input type="range" id="physCompassRange" min="0" max="360" step="5" value="35"/>
+              </div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box" style="grid-column:1/-1"><small>Magnet Orientation</small><strong id="physMagPolVal">N (Left) — S (Right)</strong></div>
+            </div>
+          </div>
+
+          <!-- Simple Machines Controls -->
+          <div id="physPanel-machines" style="display:none;flex-direction:column;gap:0.75rem">
+            <div class="control-group">
+              <label class="control-label">Machine Type</label>
+              <select class="select" id="physMachineSelect">
+                <option value="lever">Class-1 Lever</option>
+                <option value="pulley">Block &amp; Tackle Pulley</option>
+                <option value="incline">Inclined Plane Ramp</option>
+              </select>
+              <div>
+                <div class="control-label"><span>Fulcrum / Advantage Ratio</span></div>
+                <input type="range" id="physFulcrumRange" min="0.15" max="0.8" step="0.05" value="0.3"/>
+              </div>
+              <div>
+                <div class="control-label"><span>Load Mass</span><span id="physLoadVal">40 kg (392 N)</span></div>
+                <input type="range" id="physLoadRange" min="10" max="100" step="5" value="40"/>
+              </div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-box"><small>Mechanical Advantage</small><strong id="physImaVal">2.33×</strong></div>
+              <div class="telemetry-box"><small>Ideal Effort Required</small><strong id="physEffortVal">168.2 N</strong></div>
+            </div>
+          </div>
+
+          <div class="exp-guide-box" id="physExpGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BIOLOGY LAB ==================== -->
+    <section class="app-section" id="section-biology">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧬 3D Biology &amp; Anatomy Laboratory</h2>
+          <p class="section-subtitle">Click any 3D organ, organelle, or DNA strand to inspect its function, description, and facts.</p>
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-bio-model="human_body">🧍 Human Body</button>
+        <button type="button" class="subtab-btn" data-bio-model="heart">❤️ Heart</button>
+        <button type="button" class="subtab-btn" data-bio-model="brain">🧠 Brain</button>
+        <button type="button" class="subtab-btn" data-bio-model="lungs">🫁 Lungs</button>
+        <button type="button" class="subtab-btn" data-bio-model="skeleton">🦴 Skeleton</button>
+        <button type="button" class="subtab-btn" data-bio-model="plant_cell">🌿 Plant Cell</button>
+        <button type="button" class="subtab-btn" data-bio-model="animal_cell">🦠 Animal Cell</button>
+        <button type="button" class="subtab-btn" data-bio-model="dna">🧬 DNA Double Helix</button>
+        <button type="button" class="subtab-btn" data-bio-model="microscope">🔬 3D Microscope</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="viewport-card" id="bioViewportCard">
+          <div class="viewport-hud-top">
+            <span class="hud-pill">🧬 Click any 3D structure to inspect</span>
+          </div>
+          <div class="viewport-canvas-wrap" id="bioViewport"></div>
+          <div class="viewport-hud-bottom">
+            <div class="hud-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" id="bioRotLeft">⟲ Rotate L</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioRotRight">⟳ Rotate R</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioZoomIn">＋ Zoom In</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioZoomOut">－ Zoom Out</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioAutoRot">⏸ Auto-Rotate</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioResetCam">↺ Reset</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="bioFullscreen">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="control-group">
+            <p id="bioModelSummary" style="font-size:0.86rem;color:var(--text-secondary)"></p>
+            <label class="control-label">Quick-Select Clickable Parts</label>
+            <div id="bioPartChips" style="display:flex;flex-wrap:wrap;gap:0.35rem"></div>
+          </div>
+          <div class="control-group" id="bioPartInfo"></div>
+          <div class="exp-guide-box" id="bioExpGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SPACE LAB ==================== -->
+    <section class="app-section" id="section-space">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🪐 3D Space &amp; Solar System Lab</h2>
+          <p class="section-subtitle">Explore the Sun, all 8 planets, Earth’s Moon, and background starfields &amp; spiral galaxy.</p>
+        </div>
+        <span class="badge badge-amber">⚠ Visual Scale Approximation: Sizes &amp; orbit gaps are compressed for 3D clarity</span>
+      </div>
+
+      <div class="subtab-bar" id="spacePlanetBar"></div>
+
+      <div class="lab-layout">
+        <div class="viewport-card" id="spaceViewportCard">
+          <div class="viewport-hud-top">
+            <span class="hud-pill">🪐 Click any planet or Sun in 3D • Drag to orbit</span>
+          </div>
+          <div class="viewport-canvas-wrap" id="spaceViewport"></div>
+          <div class="viewport-hud-bottom">
+            <div class="hud-toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="spacePauseBtn">⏸ Pause Orbits</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="spaceZoomIn">＋ Zoom In</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="spaceZoomOut">－ Zoom Out</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="spaceResetCam">↺ Reset Camera</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="spaceFullscreen">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="control-group">
+            <div class="control-label"><span>Orbital Animation Speed</span><strong id="spaceSpeedVal">1.0×</strong></div>
+            <input type="range" id="spaceSpeedRange" min="0.1" max="4.0" step="0.1" value="1.0"/>
+            <p style="font-size:0.76rem;color:var(--text-muted)">
+              Note: True planetary diameters and AU distances span several orders of magnitude; this 3D model uses non-linear visual scaling so inner and outer worlds remain visible together.
+            </p>
+          </div>
+          <div class="control-group" id="spacePlanetInfo"></div>
+          <div class="exp-guide-box" id="spaceExpGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. VIRTUAL MICROSCOPE ==================== -->
+    <section class="app-section" id="section-microscope">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🔬 Virtual Optical Microscope</h2>
+          <p class="section-subtitle">Examine Plant &amp; Animal cell specimens with magnification presets, smooth zoom, focus, and clickable organelle labels.</p>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <div class="viewport-card">
+          <div class="viewport-hud-top">
+            <span class="hud-pill" id="micSampleTitle">Plant Cell</span>
+            <span class="hud-pill">Magnification: <strong id="micMagReadout">400×</strong></span>
+          </div>
+          <div class="microscope-stage">
+            <div class="eyepiece-ring">
+              <canvas id="microscopeCanvas" width="460" height="460"></canvas>
+              <div class="eyepiece-crosshair"></div>
+            </div>
+          </div>
+          <div class="viewport-hud-bottom">
+            <div class="hud-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" id="micZoomInBtn">＋ Zoom In</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="micZoomOutBtn">－ Zoom Out</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="micResetBtn">↺ Reset View</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="control-group">
+            <label class="control-label">Select Prepared Specimen</label>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+              <button type="button" class="subtab-btn active" data-mic-sample="plant_cell">🌿 Plant Cell</button>
+              <button type="button" class="subtab-btn" data-mic-sample="animal_cell">🦠 Animal Cell</button>
+            </div>
+            <label class="control-label">Objective Magnification</label>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button type="button" class="subtab-btn" data-mic-mag="40">40×</button>
+              <button type="button" class="subtab-btn" data-mic-mag="100">100×</button>
+              <button type="button" class="subtab-btn active" data-mic-mag="400">400×</button>
+              <button type="button" class="subtab-btn" data-mic-mag="1000">1000×</button>
+            </div>
+            <div>
+              <div class="control-label"><span>Smooth Optical Zoom</span></div>
+              <input type="range" id="micZoomRange" min="0.6" max="2.6" step="0.1" value="1"/>
+            </div>
+            <div>
+              <div class="control-label"><span>Fine Focus Sharpness</span></div>
+              <input type="range" id="micFocusRange" min="20" max="100" step="2" value="100"/>
+            </div>
+            <div>
+              <div class="control-label"><span>LED Stage Illumination</span></div>
+              <input type="range" id="micLightRange" min="30" max="100" step="5" value="85"/>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;cursor:pointer">
+              <input type="checkbox" id="micLabelsCheck" checked/> Show Educational Organelle Labels
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Click Organelle in Eyepiece or Below</label>
+            <div id="micOrganelleChips" style="display:flex;flex-wrap:wrap;gap:0.35rem"></div>
+            <div id="micOrganelleInfo" style="margin-top:0.5rem"></div>
+          </div>
+
+          <div class="exp-guide-box" id="micExpGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EXPERIMENTS CATALOG ==================== -->
+    <section class="app-section" id="section-experiments">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧪 All Virtual Experiments</h2>
+          <p class="section-subtitle">Search, filter by science field or difficulty, launch simulations, or print lab reports.</p>
+        </div>
+        <span class="badge" id="expMatchCount">0 experiments</span>
+      </div>
+
+      <div class="glass-panel filter-bar">
+        <input class="input" id="expSearchInput" placeholder="Search experiments by title, topic, or keyword..."/>
+        <select class="select" id="expCatFilter">
+          <option value="all">All Categories</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+          <option value="Biology">Biology</option>
+          <option value="Space">Space</option>
+        </select>
+        <select class="select" id="expDiffFilter">
+          <option value="all">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="expClearFilters">↺ Reset Filters</button>
+      </div>
+
+      <div class="grid-3" id="experimentsCatalogGrid"></div>
+    </section>
+
+    <!-- ==================== 8. SCIENCE QUIZ ==================== -->
+    <section class="app-section" id="section-quiz">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧠 Science Quiz Challenge</h2>
+          <p class="section-subtitle">120 curated questions (10 per subject per difficulty) with instant explanations &amp; automatic scoring.</p>
+        </div>
+      </div>
+
+      <div class="glass-panel quiz-shell">
+        <!-- Setup -->
+        <div id="quizSetupView">
+          <h3>Configure Your Science Quiz</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem">Choose a scientific category and difficulty level to begin a 10-question assessment.</p>
+          <div class="quiz-setup-grid">
+            <div>
+              <label class="control-label">Subject Category</label>
+              <select class="select" id="quizSubjectSelect">
+                <option value="Physics">Physics (10 Questions / level)</option>
+                <option value="Chemistry">Chemistry (10 Questions / level)</option>
+                <option value="Biology">Biology (10 Questions / level)</option>
+                <option value="Astronomy">Astronomy (10 Questions / level)</option>
+              </select>
+            </div>
+            <div>
+              <label class="control-label">Difficulty Level</label>
+              <select class="select" id="quizDiffSelect">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="quizStartBtn">Start 10-Question Quiz →</button>
+        </div>
+
+        <!-- Active Question -->
+        <div id="quizActiveView" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+            <span class="badge" id="quizMetaBadge">Physics • Easy</span>
+            <span id="quizCounter" style="font-size:0.9rem;font-weight:600">Question 1 of 10</span>
+            <span class="badge badge-green" id="quizLiveScore">Score: 0</span>
+          </div>
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div></div>
+          <h3 id="quizQuestionText" style="font-size:1.15rem"></h3>
+          <div class="quiz-options" id="quizOptionsList"></div>
+          <div class="quiz-explanation" id="quizExplanationBox" style="display:none"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:1.15rem;gap:0.6rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm" id="quizPrevBtn">← Previous</button>
+            <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Final Results -->
+        <div id="quizResultView" style="display:none;text-align:center;padding:1rem 0">
+          <span class="badge badge-purple">Quiz Complete</span>
+          <h2 style="font-family:var(--font-display);font-size:2.4rem;color:var(--neon-cyan);margin:0.6rem 0" id="quizFinalScore">0 / 10</h2>
+          <p style="font-size:1.35rem;font-weight:700" id="quizFinalPct">0%</p>
+          <p style="color:var(--text-secondary);margin:0.65rem 0 1.25rem" id="quizFinalMsg"></p>
+          <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="quizRetrySameBtn">↺ Restart Same Quiz</button>
+            <button type="button" class="btn btn-secondary" id="quizRestartBtn">Choose Another Subject</button>
+            <button type="button" class="btn btn-ghost" data-nav="dashboard">View Student Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. STUDENT DASHBOARD ==================== -->
+    <section class="app-section" id="section-dashboard">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📊 Student Learning Dashboard</h2>
+          <p class="section-subtitle">All progress, quiz scores, favorites, and badges are saved automatically in browser localStorage (no login required).</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" id="dashResetProgressBtn">↺ Reset Progress</button>
+          <button type="button" class="btn btn-danger btn-sm" id="dashClearAllBtn">🗑 Clear All Data</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1.25rem">
+        <div class="glass-panel stat-pill"><strong id="dashCompletedCount">0 / 15</strong><span>Completed Experiments</span></div>
+        <div class="glass-panel stat-pill"><strong id="dashProgressPct">0%</strong><span>Overall Curriculum Progress</span></div>
+        <div class="glass-panel stat-pill"><strong id="dashAvgQuiz">—</strong><span>Average Quiz Score</span></div>
+        <div class="glass-panel stat-pill"><strong id="dashFavCount">0</strong><span>Favorite Experiments</span></div>
+      </div>
+
+      <div class="glass-panel" style="padding:1rem;margin-bottom:1.25rem">
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:0.4rem">
+          <strong>Learning Completion Track</strong>
+          <span>Auto-saved locally</span>
+        </div>
+        <div class="progress-bar-outer"><div class="progress-bar-inner" id="dashProgressBar" style="width:0%"></div></div>
+      </div>
+
+      <div class="glass-panel" style="padding:1.15rem;margin-bottom:1.25rem">
+        <h3 style="margin-bottom:0.8rem">🏆 Achievement Badges</h3>
+        <div class="badge-grid" id="dashBadgesGrid"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-panel" style="padding:1.1rem">
+          <h3 style="margin-bottom:0.65rem">★ Favorite Experiments</h3>
+          <div id="dashFavoritesList" style="display:flex;flex-direction:column;gap:0.5rem"></div>
+        </div>
+        <div class="glass-panel" style="padding:1.1rem">
+          <h3 style="margin-bottom:0.65rem">🕒 Recently Explored</h3>
+          <div id="dashRecentList" style="display:flex;flex-direction:column;gap:0.5rem"></div>
+        </div>
+        <div class="glass-panel" style="padding:1.1rem">
+          <h3 style="margin-bottom:0.65rem">📝 Quiz History</h3>
+          <div id="dashQuizHistory" style="display:flex;flex-direction:column;gap:0.5rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. ABOUT PAGE ==================== -->
+    <section class="app-section" id="section-about">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">ℹ️ About VIRTUAL SCIENCE LAB 3D</h2>
+          <p class="section-subtitle">Explore. Experiment. Discover.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-panel" style="padding:1.25rem">
+          <h3 style="color:var(--neon-cyan);margin-bottom:0.45rem">Project Overview</h3>
+          <p style="color:var(--text-secondary)">Virtual Science Lab 3D is an interactive 3D web-based scientific laboratory created for school science exhibitions and classroom exploration. It combines 3D apparatus, real-time physics and chemistry simulations, anatomical models, a virtual microscope, and a 120-question quiz engine into one responsive offline-friendly platform.</p>
+
+          <h3 style="color:var(--neon-cyan);margin:1rem 0 0.45rem">Educational Purpose</h3>
+          <p style="color:var(--text-secondary)">To make core concepts across Chemistry, Physics, Biology, and Astronomy tangible, safe, and visually memorable for students using standard web browsers without expensive physical lab hardware or hazardous chemicals.</p>
+
+          <h3 style="color:var(--neon-cyan);margin:1rem 0 0.45rem">Project Objectives</h3>
+          <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+            <li>Provide safe, repeatable virtual experiments with clear scientific explanations.</li>
+            <li>Visualize abstract topics such as electric current, Snell’s law, ionic dissolution, and DNA pairing in 3D.</li>
+            <li>Track student curiosity and mastery locally via browser localStorage without logins.</li>
+            <li>Support science fair demonstrations via a dedicated full-screen Exhibition Mode.</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel" style="padding:1.25rem">
+          <h3 style="color:var(--neon-cyan);margin-bottom:0.45rem">Technologies Used</h3>
+          <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+            <li><strong>HTML5 &amp; CSS3:</strong> Responsive glassmorphism UI, print stylesheets, and dark/light themes.</li>
+            <li><strong>JavaScript (Modular):</strong> State persistence, quiz logic, simulation math, and UI routing.</li>
+            <li><strong>Three.js (MIT Open Source):</strong> Real-time WebGL 3D rendering with mobile pixel-ratio optimization and automatic 2D Canvas fallback.</li>
+            <li><strong>Web Audio API &amp; LocalStorage:</strong> Synthesized feedback sounds and offline student progress storage.</li>
+          </ul>
+
+          <h3 style="color:var(--neon-cyan);margin:1rem 0 0.45rem">Learning Benefits</h3>
+          <p style="color:var(--text-secondary)">Students can test "what-if" scenarios freely—changing planetary gravity, adjusting pH, flipping circuit switches, or zooming into cells—while receiving immediate observations and printable lab reports.</p>
+
+          <h3 style="color:var(--neon-cyan);margin:1rem 0 0.45rem">Project Limitations</h3>
+          <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+            <li>Virtual simulations simplify real-world edge effects (such as complex fluid turbulence or multi-body gravitational perturbations).</li>
+            <li>The 3D Solar System uses non-linear visual scale approximations so planets remain clearly visible alongside orbits.</li>
+            <li>Progress is stored locally per browser via localStorage rather than a cloud database.</li>
+          </ul>
+
+          <h3 style="color:var(--neon-cyan);margin:1rem 0 0.45rem">Credits</h3>
+          <p style="color:var(--text-secondary)">Developed for educational school science exhibition use using open web standards (HTML5, CSS3, JavaScript, Three.js, SVG graphics, and Web Audio synthesis).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div><strong>VIRTUAL SCIENCE LAB 3D</strong> — Explore. Experiment. Discover.</div>
+      <div class="footer-links">
+        <button type="button" data-nav="experiments">Experiments</button>
+        <button type="button" data-nav="quiz">Science Quiz</button>
+        <button type="button" data-nav="dashboard">Dashboard</button>
+        <button type="button" data-nav="exhibition">Exhibition Mode</button>
+        <button type="button" data-nav="about">About</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen School Exhibition Mode Overlay -->
+  <div class="exhibition-overlay" id="exhibitionOverlay" role="dialog" aria-label="School Exhibition Presentation Mode">
+    <div class="exhibition-topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <img src="assets/images/logo.svg" alt="Logo" style="width:34px;height:34px"/>
+        <strong>VIRTUAL SCIENCE LAB 3D — EXHIBITION MODE</strong>
+        <span class="badge" id="exhSlideCounter">Slide 1 / 10</span>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" id="exhExitBtn">✕ Exit Exhibition Mode</button>
+    </div>
+    <div class="exhibition-slide" id="exhSlideBody"></div>
+    <div class="exhibition-controls">
+      <button type="button" class="btn btn-ghost" id="exhPrevBtn">← Previous Slide</button>
+      <div class="slide-dots" id="exhSlideDots"></div>
+      <button type="button" class="btn btn-primary" id="exhNextBtn">Next Slide →</button>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="appModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Print-Friendly Experiment Report Sheet (Shown Only During Print) -->
+  <div class="print-report-sheet" id="printReportSheet"></div>
+</body>
+</html>
