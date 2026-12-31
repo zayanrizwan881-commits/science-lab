@@ -203,4 +203,137 @@
   }
 
   VSL.ExhibitionUI = { init, open, close };
+
+  /* ---------------- 2-MINUTE GUIDED DEMO TOUR ---------------- */
+  const TOUR_STEPS = [
+    {
+      label: 'Welcome — 3D Lab Core',
+      nav: 'home',
+      note: 'Drag the glowing 3D lab core to orbit. This 2-minute tour highlights one live simulation from every lab.'
+    },
+    {
+      label: 'Chemistry — Red Cabbage Indicator',
+      nav: 'chemistry',
+      action: () => {
+        if (VSL.ChemistryUI) VSL.ChemistryUI.setTab('mixing');
+        const sel = document.getElementById('chemMixPreset');
+        if (sel) sel.value = 'red_cabbage';
+      },
+      note: 'Pour A (baking soda) to turn purple indicator blue-teal (pH 8.5), then Pour B (vinegar) to watch CO₂ fizz back to purple (pH 7.0).'
+    },
+    {
+      label: 'Physics — DC Electric Circuit',
+      nav: 'physics',
+      action: () => {
+        if (VSL.PhysicsUI) VSL.PhysicsUI.setTab('circuit');
+      },
+      note: 'Close the switch to see electrons flow and the bulb glow. Adjust voltage and resistance to test Ohm’s Law (I = V / R).'
+    },
+    {
+      label: 'Biology — DNA Double Helix',
+      nav: 'biology',
+      action: () => {
+        if (VSL.BiologyUI) VSL.BiologyUI.selectModel('dna');
+      },
+      note: 'Drag to rotate the 3D helix and click the backbone or base-pair rungs to inspect Adenine-Thymine and Cytosine-Guanine pairing.'
+    },
+    {
+      label: 'Space — 3D Solar System',
+      nav: 'space',
+      note: 'Drag to orbit the Solar System and click any planet or the Sun to inspect its diameter, distance, and orbital period.'
+    },
+    {
+      label: 'Microscope — Plant Cell Specimen',
+      nav: 'microscope',
+      note: 'Switch magnification (40×–1000×), fine focus, and click organelles like chloroplasts and the nucleus inside the eyepiece.'
+    }
+  ];
+
+  let tourIdx = 0;
+  let tourActive = false;
+
+  function startTour() {
+    tourIdx = 0;
+    tourActive = true;
+    const bar = document.getElementById('guidedTourBar');
+    if (bar) bar.classList.add('active');
+    showTourStep();
+  }
+
+  function exitTour() {
+    tourActive = false;
+    const bar = document.getElementById('guidedTourBar');
+    if (bar) bar.classList.remove('active');
+    VSL.Sound.play('click');
+  }
+
+  function stepTour(delta) {
+    const next = tourIdx + delta;
+    if (next < 0) return;
+    if (next >= TOUR_STEPS.length) {
+      exitTour();
+      VSL.UI.showToast('Guided Demo complete! Explore any lab freely.', 'success');
+      return;
+    }
+    tourIdx = next;
+    VSL.Sound.play('click');
+    showTourStep();
+  }
+
+  function showTourStep() {
+    const s = TOUR_STEPS[tourIdx];
+    VSL.UI.navigateTo(s.nav);
+    if (typeof s.action === 'function') s.action();
+
+    const stepEl = document.getElementById('tourStepLabel');
+    const titleEl = document.getElementById('tourStepTitle');
+    const textEl = document.getElementById('tourStepText');
+    const prevBtn = document.getElementById('tourPrevBtn');
+    const nextBtn = document.getElementById('tourNextBtn');
+
+    if (stepEl) stepEl.textContent = `Step ${tourIdx + 1} / ${TOUR_STEPS.length} • ~2 min tour`;
+    if (titleEl) titleEl.textContent = s.label;
+    if (textEl) textEl.textContent = s.note;
+    if (prevBtn) prevBtn.disabled = tourIdx === 0;
+    if (nextBtn) nextBtn.textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Finish ✓' : 'Next →';
+  }
+
+  function initGuidedDemo() {
+    ['guidedDemoBtn', 'guidedDemoBtnMobile', 'guidedDemoFooterBtn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => {
+        const drawer = document.getElementById('mobileDrawer');
+        if (drawer) drawer.classList.remove('open');
+        const ham = document.getElementById('hamburgerBtn');
+        if (ham) ham.setAttribute('aria-expanded', 'false');
+        startTour();
+      });
+    });
+
+    const prev = document.getElementById('tourPrevBtn');
+    const next = document.getElementById('tourNextBtn');
+    const exit = document.getElementById('tourExitBtn');
+    if (prev) prev.addEventListener('click', () => stepTour(-1));
+    if (next) next.addEventListener('click', () => stepTour(1));
+    if (exit) exit.addEventListener('click', exitTour);
+
+    window.addEventListener('keydown', (e) => {
+      if (!tourActive) return;
+      if (e.key === 'ArrowRight') stepTour(1);
+      else if (e.key === 'ArrowLeft') stepTour(-1);
+      else if (e.key === 'Escape') exitTour();
+    });
+  }
+
+  const origInit = init;
+  VSL.ExhibitionUI = {
+    init: () => {
+      origInit();
+      initGuidedDemo();
+    },
+    open,
+    close,
+    startTour,
+    exitTour
+  };
 })(window.VSL = window.VSL || {});

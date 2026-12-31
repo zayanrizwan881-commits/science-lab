@@ -48,12 +48,15 @@
     bindClick('soundToggleBtn', toggleSound);
     bindClick('soundToggleMobile', toggleSound);
     bindClick('fullscreenBtn', toggleFullscreen);
+    bindClick('fullscreenBtnMobile', () => { closeMobileDrawer(); toggleFullscreen(); });
     bindClick('glossaryBtn', openGlossaryModal);
     bindClick('glossaryBtnMobile', () => { closeMobileDrawer(); openGlossaryModal(); });
     bindClick('helpBtn', openHelpModal);
     bindClick('helpBtnMobile', () => { closeMobileDrawer(); openHelpModal(); });
     bindClick('feedbackBtn', openFeedbackModal);
     bindClick('feedbackBtnMobile', () => { closeMobileDrawer(); openFeedbackModal(); });
+    bindClick('resetVisitorBtn', promptResetForNextVisitor);
+    bindClick('resetVisitorFooterBtn', promptResetForNextVisitor);
     bindClick('modalCloseBtn', closeModal);
 
     const backdrop = document.getElementById('appModalBackdrop');
@@ -364,6 +367,21 @@
     if (VSL.ExhibitionUI) {
       VSL.ExhibitionUI.open();
     }
+  }
+
+  function promptResetForNextVisitor() {
+    confirmAction(
+      'Reset for next visitor?',
+      'This clears completed experiments, quiz scores, favorites, recent history, and inspected objects so the next exhibition visitor starts fresh. Theme and sound settings stay as they are.',
+      () => {
+        VSL.State.resetDashboardProgress();
+        if (VSL.ExhibitionUI && VSL.ExhibitionUI.exitTour) VSL.ExhibitionUI.exitTour();
+        VSL.Sound.play('click');
+        showToast('Ready for the next visitor — progress cleared.', 'success');
+        if (VSL.DashboardUI) VSL.DashboardUI.render();
+        if (VSL.HomeUI) VSL.HomeUI.refreshPreview();
+      }
+    );
   }
 
   function escapeHtml(str) {
